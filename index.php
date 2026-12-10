@@ -92,9 +92,9 @@ $csrfToken = htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8');
                                 프로그래밍
                             </button>
                             <ul class="dropdown-menu" aria-labelledby="programmingMenu">
-                                <li><span class="dropdown-item disabled" aria-disabled="true">PHP</span></li>
-                                <li><span class="dropdown-item disabled" aria-disabled="true">HTML</span></li>
-                                <li><span class="dropdown-item disabled" aria-disabled="true">C</span></li>
+                                <li><a class="dropdown-item" href="index.php?cmd=php">PHP</a></li>
+                                <li><a class="dropdown-item" href="index.php?cmd=c">C</a></li>
+                                <li><a class="dropdown-item" href="index.php?cmd=html">HTML</a></li>
                             </ul>
                         </li>
                         <li class="nav-item dropdown">
@@ -103,9 +103,9 @@ $csrfToken = htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8');
                                 보안
                             </button>
                             <ul class="dropdown-menu" aria-labelledby="securityMenu">
-                                <li><span class="dropdown-item disabled" aria-disabled="true">보안개요</span></li>
-                                <li><span class="dropdown-item disabled" aria-disabled="true">네트워크보안</span></li>
-                                <li><span class="dropdown-item disabled" aria-disabled="true">시스템보안</span></li>
+                                <li><a class="dropdown-item" href="index.php?cmd=infosec">보안개요</a></li>
+                                <li><a class="dropdown-item" href="index.php?cmd=network">네트워크보안</a></li>
+                                <li><a class="dropdown-item" href="index.php?cmd=system">시스템보안</a></li>
                             </ul>
                         </li>
                     </ul>

@@ -98,3 +98,12 @@ alert로 "아이디와 비밀번호를 확인하세요"라고 알려줘.
   "테스트님 사용중" <로그아웃버튼>
   로그아웃버튼을 눌렀을 때는 index.php?cmd=logout에서 처리하도록
   코드를 수정해줘.
+
+
+  Q.
+
+  이제 index.php의 메뉴부분을 수정하고 싶어.
+  php, c, html / infosec, network, system 이라고 가정해
+  즉 cmd=php, cmd=c, ... , cmd=system 으로 연결하고 싶어.
+  메뉴부분을 수정해 줘.
+  
