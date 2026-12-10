@@ -24,3 +24,25 @@ HTML5와 Bootstrap5를 이용해 반응형 홈페이지 형태로 만들고 싶�
 
 이도훈	today	2026-12-08
 dhlee	birth	2008-03-14
+
+
+사용자 -> 입력
+
+id, password,
+textarea, radio button, checkbox, select
+
+Q.
+
+HTML5와 Bootstrap5를 이용해, 사용자가 입력하는 다양한 형태를
+확인하기 위한 a.html 을 만들고 싶어.
+다양한 입력 형태, 
+로그인할 때 사용하는 id, password,
+여러줄 입력하는 textarea,
+성별 등을 선택할 때 사용하는 radio button,
+취미를 복수 선택하게 하는 checkbox,
+지역(서울, 경기, 충청, 경상, 전라, 제주) 여러개중
+하나를 선택할 때 사용하는 select,
+그 외에 email 주소 입력, 홈페이지 주소 입력,
+나이 입력 등에 숫자만 입력되게 하는 방법,
+색상을 선택하는 방법, 파일 업로드 하는 방법 등
+입력형태를 최대한 많이 보고 싶어.
