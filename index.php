@@ -1,4 +1,24 @@
 <?php
+$sessionDirectory = __DIR__ . '/sess';
+if (!is_dir($sessionDirectory) || !is_writable($sessionDirectory)) {
+    http_response_code(500);
+    exit('sess 폴더가 있는지와 PHP 쓰기 권한을 확인하세요.');
+}
+
+$https = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
+if (!session_start([
+    'save_path' => $sessionDirectory,
+    'use_strict_mode' => 1,
+    'use_only_cookies' => 1,
+    'cookie_httponly' => 1,
+    'cookie_secure' => $https,
+    'cookie_samesite' => 'Lax',
+])) {
+    http_response_code(500);
+    exit('세션을 시작할 수 없습니다.');
+}
+$_SESSION['csrf_token'] ??= bin2hex(random_bytes(32));
+
 $cmd = $_GET['cmd'] ?? 'init';
 $cmd = $cmd === '' ? 'init' : $cmd;
 $isHome = $cmd === 'init';
@@ -16,7 +36,29 @@ $pageNotFound = $pagePath === false
 
 if ($pageNotFound) {
     http_response_code(404);
+} elseif (in_array(strtolower(basename($pagePath)), ['login.php', 'logout.php'], true)) {
+    // 로그인과 로그아웃은 HTML 출력 전에 처리합니다.
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        header('Allow: POST');
+        http_response_code(405);
+        exit;
+    }
+
+    $token = $_POST['csrf_token'] ?? '';
+    if (!is_string($token) || !hash_equals($_SESSION['csrf_token'], $token)) {
+        http_response_code(403);
+        exit('페이지를 새로고침한 뒤 다시 시도하세요.');
+    }
+
+    define('SITE_AUTH_ACTION', true);
+    require $pagePath;
+    exit;
 }
+
+$user = $_SESSION['user'] ?? null;
+$loginFailed = $_SESSION['login_failed'] ?? false;
+unset($_SESSION['login_failed']);
+$csrfToken = htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8');
 ?>
 <!doctype html>
 <html lang="ko">
@@ -72,6 +114,33 @@ if ($pageNotFound) {
         </nav>
     </header>
 
+    <div class="container py-2 d-flex justify-content-end">
+        <?php if ($user === null): ?>
+        <form class="row gx-2 gy-2 align-items-center justify-content-end" action="index.php?cmd=login" method="post">
+            <input type="hidden" name="csrf_token" value="<?= $csrfToken ?>">
+            <div class="col-auto d-flex align-items-center gap-2">
+                <label class="small" for="loginId">ID</label>
+                <input class="form-control form-control-sm" id="loginId" name="id"
+                       type="text" size="12" autocomplete="username" required>
+            </div>
+            <div class="col-auto d-flex align-items-center gap-2">
+                <label class="small" for="loginPass">PW</label>
+                <input class="form-control form-control-sm" id="loginPass" name="pass"
+                       type="password" size="12" autocomplete="current-password" required>
+            </div>
+            <div class="col-auto">
+                <button class="btn btn-success btn-sm" type="submit">로그인</button>
+            </div>
+        </form>
+        <?php else: ?>
+        <form class="d-flex align-items-center gap-2" action="index.php?cmd=logout" method="post">
+            <input type="hidden" name="csrf_token" value="<?= $csrfToken ?>">
+            <span><?= htmlspecialchars($user['name'], ENT_QUOTES, 'UTF-8') ?>님 사용중</span>
+            <button class="btn btn-outline-success btn-sm" type="submit">로그아웃</button>
+        </form>
+        <?php endif; ?>
+    </div>
+
     <main>
         <?php if ($pageNotFound): ?>
         <section class="container text-center" aria-labelledby="not-found-title">
@@ -87,6 +156,11 @@ if ($pageNotFound) {
         정보보호책임자: 홍길동(<a href="mailto:user@test.com">user@test.com</a>)
     </footer>
 
+    <?php if ($loginFailed): ?>
+    <script>
+        alert('아이디와 비밀번호를 확인하세요');
+    </script>
+    <?php endif; ?>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
             integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
             crossorigin="anonymous"></script>
