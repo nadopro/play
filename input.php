@@ -61,7 +61,7 @@
                     </div>
                     <div class="col-12">
                         <label class="form-label" for="intro">자기소개 <code>textarea</code></label>
-                        <textarea class="form-control" id="intro" name="intro" rows="3"
+                        <textarea class="form-control" id="intro" name="intro" rows="10"
                                   placeholder="여러 줄을 입력해 보세요."></textarea>
                     </div>
                 </div>
@@ -158,7 +158,7 @@
                     <div class="col-12 col-md-6">
                         <label class="form-label" for="age">나이 <code>number</code></label>
                         <input class="form-control" type="number" id="age" name="age"
-                               min="0" max="120" step="1" placeholder="0–120" aria-describedby="age-help">
+                               min="0" max="120" step="5" placeholder="0–120" aria-describedby="age-help">
                         <div id="age-help" class="form-text"><code>min</code>과 <code>max</code>는 범위, <code>step="1"</code>은 정수 단위를 지정합니다.</div>
                     </div>
                     <div class="col-12 col-md-6">
