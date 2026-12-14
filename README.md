@@ -138,8 +138,99 @@ insert into test (id, name, pass, birth, time)
 
 검색(select)
 
+select 필드1, 필드2,... from 테이블명 where 조건;
+
+select * from test;
+select id, name from test where birth > '2000-01-01';
+select id, name from test where birth > '2000-01-01'
+    order by name asc;
+
+
 갱신(update)
+
+UPDATE 테이블명 set 필드1='새값1', 필드2='새값2',.... where 조건;
+
+update test set name='홍대감', birth='1988-10-14' 
+    where id='kdhong';
 
 삭제(delete)
 
+DELETE FROM 테이블명 where 조건;
+
+delete from test where name='정약용'
+
+```
+
+**질문**
+```
+현재 로그인 처리가 하드코딩되어있어.
+이것을 DB와 연동하고 싶어.
+회원테이블(members)의 스키마를 정의해줘.
+
+idx auto_increment primary key,
+id unique,
+pass char(50) 암호화하지 않음
+name ,
+day : 회원가입일
+
+
+만들어진 스키마에 데이터를 자동으로 넣고 싶어.
+필수 id(이름) : test(테스트), admin(관리자)
+비밀번호 : 1111, 
+day : 오늘
+
+이 두개 이외에 데이터 30개를 더 넣고 싶어.
+이름은 조선시대 역사 인물을 검색해서 30명을 등록할거야.
+아이디는 어떻게 만들어지냐면
+홍길동 : kdhong 과 같이, 이름의 이니셜을 각각쓰고 성(Family Name)의 Full name을 사용해
+이를 만족하는 sql 스크립트를 만들어줘
+```
+
+```sql
+CREATE TABLE `members` (
+    `idx`  INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `id`   VARCHAR(50) COLLATE utf8mb4_bin NOT NULL,
+    `pass` CHAR(50) NOT NULL,
+    `name` VARCHAR(50) NOT NULL,
+    `day`  DATE NOT NULL DEFAULT (CURRENT_DATE),
+
+    PRIMARY KEY (`idx`),
+    UNIQUE KEY `uq_members_id` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+
+INSERT INTO `members` (`id`, `pass`, `name`, `day`) VALUES
+    ('test',    '1111', '테스트', CURRENT_DATE),
+    ('admin',   '1111', '관리자', CURRENT_DATE),
+    ('sglee',   '1111', '이성계', CURRENT_DATE),
+    ('djjeong', '1111', '정도전', CURRENT_DATE),
+    ('bwlee',   '1111', '이방원', CURRENT_DATE),
+    ('grbyeon', '1111', '변계량', CURRENT_DATE),
+    ('ysjang',  '1111', '장영실', CURRENT_DATE),
+    ('ijjeong', '1111', '정인지', CURRENT_DATE),
+    ('smsung',  '1111', '성삼문', CURRENT_DATE),
+    ('pnpark',  '1111', '박팽년', CURRENT_DATE),
+    ('sjshin',  '1111', '신숙주', CURRENT_DATE),
+    ('gjseo',   '1111', '서거정', CURRENT_DATE),
+    ('jjkim',   '1111', '김종직', CURRENT_DATE),
+    ('sokim',   '1111', '김수온', CURRENT_DATE),
+    ('gjjo',    '1111', '조광조', CURRENT_DATE),
+    ('sslee',   '1111', '이순신', CURRENT_DATE),
+    ('sryu',    '1111', '유성룡', CURRENT_DATE),
+    ('sikim',   '1111', '김성일', CURRENT_DATE),
+    ('chheo',   '1111', '허초희', CURRENT_DATE),
+    ('hblee',   '1111', '이항복', CURRENT_DATE),
+    ('sysong',  '1111', '송시열', CURRENT_DATE),
+    ('gsjeong', '1111', '정경세', CURRENT_DATE),
+    ('dsyun',   '1111', '윤두서', CURRENT_DATE),
+    ('mdkim',   '1111', '김만덕', CURRENT_DATE),
+    ('dyhong',  '1111', '홍대용', CURRENT_DATE),
+    ('jwpark',  '1111', '박지원', CURRENT_DATE),
+    ('jgpark',  '1111', '박제가', CURRENT_DATE),
+    ('yhhong',  '1111', '홍양호', CURRENT_DATE),
+    ('yyjeong', '1111', '정약용', CURRENT_DATE),
+    ('hdkim',   '1111', '김홍도', CURRENT_DATE),
+    ('ybshin',  '1111', '신윤복', CURRENT_DATE),
+    ('jhkim',   '1111', '김정희', CURRENT_DATE)
+ON DUPLICATE KEY UPDATE `idx` = `idx`;
 ```
