@@ -107,6 +107,8 @@ $csrfToken = htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8');
                                 <li><a class="dropdown-item" href="index.php?cmd=php">PHP</a></li>
                                 <li><a class="dropdown-item" href="index.php?cmd=c">C</a></li>
                                 <li><a class="dropdown-item" href="index.php?cmd=dbtest">DB 테스트</a></li>
+                                <li><a class="dropdown-item" href="index.php?cmd=json">JSON</a></li>
+                                <li><a class="dropdown-item" href="index.php?cmd=network">관계망</a></li>
                             </ul>
                         </li>
                         <li class="nav-item dropdown">

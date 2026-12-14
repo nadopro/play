@@ -1,0 +1,89 @@
+{
+  "nodes": [
+    {
+      "id": "p1",
+      "nodeType": "Person",
+      "title": "신사임당"
+    },
+    {
+      "id": "p2",
+      "nodeType": "Person",
+      "title": "이율곡"
+    },
+    {
+      "id": "p3",
+      "nodeType": "Person",
+      "title": "홍대감"
+    },
+    {
+      "id": "p4",
+      "nodeType": "Person",
+      "title": "홍길동"
+    },
+    {
+      "id": "p5",
+      "nodeType": "Person",
+      "title": "유성룡"
+    },
+    {
+      "id": "p6",
+      "nodeType": "Person",
+      "title": "이순신"
+    },
+    {
+      "id": "p7",
+      "nodeType": "Person",
+      "title": "이도훈"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "r1",
+      "source": "p1",
+      "target": "p2",
+      "type": "HAS_SON",
+      "label": "아들",
+      "directed": true
+    },
+    {
+      "id": "r2",
+      "source": "p3",
+      "target": "p4",
+      "type": "HAS_SON",
+      "label": "아들",
+      "directed": true
+    },
+    {
+      "id": "r3",
+      "source": "p2",
+      "target": "p4",
+      "type": "FRIEND_OF",
+      "label": "친구",
+      "directed": false
+    },
+    {
+      "id": "r4",
+      "source": "p2",
+      "target": "p5",
+      "type": "HAS_STUDENT",
+      "label": "제자",
+      "directed": true
+    },
+    {
+      "id": "r5",
+      "source": "p5",
+      "target": "p6",
+      "type": "FRIEND_OF",
+      "label": "친구",
+      "directed": false
+    },
+    {
+      "id": "r6",
+      "source": "p6",
+      "target": "p7",
+      "type": "HAS_SON",
+      "label": "아들",
+      "directed": true
+    }
+  ]
+}

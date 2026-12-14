@@ -320,3 +320,109 @@ OnKeyUp() 이벤트를 발생해서 아약스로 검색하게 해줘.
 사용가능하면 success로 '사용가능합니다.'
 반대의 경우 danger로 사용중인 아이디입니다.라고 출력해 줘.
 ```
+
+**JSON**
+```
+Data -> Excel, csv
+Data -> tsv (tab seperate value)
+id	name	age	pass
+aa	bb	cc	dd
+ee	ff	gg	hh
+
+JSON : JavaScript Object Notation
+
+"키":"값"
+
+{} : 객체
+[] : 나열된 목록
+
+{
+    "이름":"이도훈", 
+    "주소":"가오동",
+    "나이": 15,  
+    "학교":"군산대학교",
+    "홈페이지":"http://ksu.ac.kr",
+    "tel":"062-111-1111"  
+}
+
+{
+    "학생정보":{
+        "이름": "이도훈", 
+        "주소":"가오동",
+        "나이": 15,  
+    },
+    "학교정보": {
+        "이름":"군산대학교",
+        "홈페이지":"http://ksu.ac.kr",
+        "tel":"062-111-1111"  
+    }
+    
+}
+
+
+{
+    "학생명단": [
+        {
+            "이름": "이도훈", 
+            "학과":"인공지능",
+            "나이": 15,  
+        }, 
+        {
+            "이름": "홍길동", 
+            "학과":"전자공학과",
+            "나이": 18, 
+        }, 
+        {
+            "이름": "홍대감", 
+            "학과":"경영학과",
+            "나이": 20, 
+        }
+    ],
+    "학교정보": {
+        "이름":"군산대학교",
+        "홈페이지":"http://ksu.ac.kr",
+        "tel":"062-111-1111"  
+    }
+    
+}
+
+
+JSON의 장점: 컴퓨터, 사람이나 모두 구분하기 쉽다.
+
+인물관계를 JSON으로 만들고 싶어.
+노드에는 신사임당, 이율곡, 홍대감, 홍길동, 유성룡, 이순신, 이도훈 이 있어.
+관계는
+신사임당의 아들 이율곡,
+홍대감의 아들 홍길동,
+이율곡의 친구 홍길동,
+이율곡의 제자 유성룡,
+유성룡의 친구 이순신,
+이순신의 아들 이도훈
+
+이렇게 인물과 관계를 JSON person.json으로 만들어 줘.
+
+
+
+
+<ul class="dropdown-menu" aria-labelledby="programmingMenu">
+    <li><a class="dropdown-item" href="index.php?cmd=php">PHP</a></li>
+    <li><a class="dropdown-item" href="index.php?cmd=c">C</a></li>
+    <li><a class="dropdown-item" href="index.php?cmd=dbtest">DB 테스트</a></li>
+    <li><a class="dropdown-item" href="index.php?cmd=json">JSON</a></li>
+    <li><a class="dropdown-item" href="index.php?cmd=network">관계망</a></li>
+</ul>
+
+이렇게 메뉴에 json, network을 추가했어.
+이중 network.php 파일을 만들고 싶어.
+person.json 파일이 현재 같은 폴더에 저장되어 있어.
+이 데이터를 이용해서 network diagram으로 그리고 싶어.
+d3js의 최신버전을 이용해서
+노드와 링크를 표시해 인물관계망을 그래프로 그리고 싶은거야.
+노드는 라운드사각형으로 만들고, 그 안에 텍스트를 출력할 거야.
+링크는 부모-자식 관계는 빨간색으로 해줘.
+친구 사이는 파란색으로 해줘.
+사제관계는 녹색으로 해줘.
+마우스 휠로 확대, 축소를 하고 싶어.
+배경을 마우스로 클릭한 상태에서 이동하면 전체
+그래프를 이동하도록 해줘.
+```
