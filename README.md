@@ -258,3 +258,34 @@ $conn = connectDB();
 를 해서 접속을 한번에 끝내고 싶어.
 
 ```
+
+**DB테스트**
+```
+<ul class="dropdown-menu" aria-labelledby="programmingMenu">
+    <li><a class="dropdown-item" href="index.php?cmd=php">PHP</a></li>
+    <li><a class="dropdown-item" href="index.php?cmd=c">C</a></li>
+    <li><a class="dropdown-item" href="index.php?cmd=dbtest">DB 테스트</a></li>
+</ul>
+
+이렇게 dbtest라는 메뉴를 추가했어.
+이미 index.php 파일에서 DB 접속은 확인된 상태고,
+$conn 곳에 접속정보가 있는 상태야.
+즉 dbtest.php 파일을 만들고 싶어.
+조금 전 만들어진 members 테이블을 관리하는 페이지야.
+
+상단에는 등록창이 있어.
+id, name, pass를 입력, <등록버튼>하는 창이 있어.
+아이디의 중복검사는 하지 않을거야.
+
+하단에는 등록된 모든 목록을 순서대로 정리하고 싶어.
+표형태로 보여주는데, 
+idx, id, name, pass, 비고
+목록을 가져올때는 최근것을 먼저 보도록 해 줘.
+비고란에는 버튼 두개가 있어.
+<수정> <삭제>
+만약 수정을 누르면 등록을 위한 상단의 입력부분을 그대로 활용하고
+버튼 이름만 <수정>으로 바꾸면 돼.
+삭제버튼을 누르면 반드시
+'정말 삭제하시겠습니까?'라고 묻고 삭제해 줘.
+
+```

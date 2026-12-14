@@ -106,7 +106,7 @@ $csrfToken = htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8');
                             <ul class="dropdown-menu" aria-labelledby="programmingMenu">
                                 <li><a class="dropdown-item" href="index.php?cmd=php">PHP</a></li>
                                 <li><a class="dropdown-item" href="index.php?cmd=c">C</a></li>
-                                <li><a class="dropdown-item" href="index.php?cmd=html">HTML</a></li>
+                                <li><a class="dropdown-item" href="index.php?cmd=dbtest">DB 테스트</a></li>
                             </ul>
                         </li>
                         <li class="nav-item dropdown">
