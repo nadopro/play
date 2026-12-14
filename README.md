@@ -109,4 +109,18 @@ H2DB (Memory DB)
 NoSQL (MongoDB)
 
 Graph Database
+
+Excel : DB
+Sheet : Table 생성 --> Schema
+    Field(excel 열) 정의
+
+create table test (
+    id      char(20) unique,
+    name    char(20),
+    pass    char(50),
+    birth   date,
+    time    datetime
+);
+
+
 ```
