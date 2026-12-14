@@ -234,3 +234,27 @@ INSERT INTO `members` (`id`, `pass`, `name`, `day`) VALUES
     ('jhkim',   '1111', '김정희', CURRENT_DATE)
 ON DUPLICATE KEY UPDATE `idx` = `idx`;
 ```
+
+**db.php만들기**
+```
+db.php 파일을 만들고 싶어.
+
+dbname : ksu
+id : ksu
+dbpass : 1111
+
+로 설정되어 있는데, 
+
+$conn = connectDB();
+처럼 호출하는 함수를 정의하고 싶어.
+mysqli()를 사용해서 접속정보를 return하고 싶어.
+
+closeDB($conn); 와 같이 호출하는 함수도 정의하고 싶어.
+모든 파일이 index.php파일을 통과하기 때문에,
+index.php 파일의 처음에 
+include "db.php";
+$conn = connectDB();
+
+를 해서 접속을 한번에 끝내고 싶어.
+
+```

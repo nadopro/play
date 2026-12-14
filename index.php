@@ -1,4 +1,16 @@
 <?php
+require_once __DIR__ . '/db.php';
+
+try {
+    $conn = connectDB();
+} catch (mysqli_sql_exception $e) {
+    error_log('Database connection failed: ' . $e->getMessage());
+    http_response_code(503);
+    exit('데이터베이스에 연결할 수 없습니다.');
+}
+
+register_shutdown_function('closeDB', $conn);
+
 $sessionDirectory = __DIR__ . '/sess';
 if (!is_dir($sessionDirectory) || !is_writable($sessionDirectory)) {
     http_response_code(500);
