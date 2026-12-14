@@ -122,5 +122,24 @@ create table test (
     time    datetime
 );
 
+삽입(insert)
+insert into 테이블명 (필드1, 필드2, ...) values ('값1', '값2', ...);
+
+insert into test (id, name, pass, birth, time) 
+    values ('test', '테스트', '1111', '2000-01-01', now());
+insert into test (id, name, pass, birth, time) 
+    values ('kdhong', '홍길동', '1111', '2000-02-11', now());
+insert into test (id, name, pass, birth, time) 
+    values ('admin', '관리자', '1111', '2010-11-01', now());
+insert into test (id, name, pass, birth, time) 
+    values ('sejong', '세종대왕', '1111', '1998-05-15', now());
+insert into test (id, name, pass, birth, time) 
+    values ('yyjung', '정약용', '1111', '2001-11-11', now());
+
+검색(select)
+
+갱신(update)
+
+삭제(delete)
 
 ```
