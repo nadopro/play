@@ -110,6 +110,8 @@ $csrfToken = htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8');
                                 <li><a class="dropdown-item" href="index.php?cmd=json">JSON</a></li>
                                 <li><a class="dropdown-item" href="index.php?cmd=network">관계망</a></li>
                                 <li><a class="dropdown-item" href="index.php?cmd=ngram">N그램분석</a></li>
+                                <li><a class="dropdown-item" href="index.php?cmd=board&bid=1">자유게시판</a></li>
+                                <li><a class="dropdown-item" href="index.php?cmd=board&bid=2">학습게시판</a></li>
                             </ul>
                         </li>
                         <li class="nav-item dropdown">

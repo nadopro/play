@@ -517,3 +517,61 @@ max의 최소값은 1 이고 최대값은 제한이 없어.
 이때 출현횟수에 따라서 선(링크)의 두께를 조절하고 싶어
 
 ```
+
+**게시판**
+
+```
+게시판을 위한 스키마를 정의하고 싶어.
+테이블명 : board
+
+idx : auto_increment primary key,
+bid : 게시판의 번호 예(1:자유게시판, 2:학습게시판)
+title : 글제목
+html : 작성글내용
+id : 작성자 아이디
+name : 작성자 이름
+notice : 공지여부 (1: 공지, 0: 보통글)
+hit : 읽은수,
+rec : 추천수
+time : 작성한날자와 시간(datetime)
+file : 첨부파일
+fname : 첨부파일의 원본 이름
+
+
+이렇게 만들어진 테이블에 데이터를 3개씩 추가하고 싶어.
+제목은 테스트1, 테스트2, 테스트3
+글내용에는 내용1, 내용2, 내용3
+작성자 id : test, 이름: 테스트
+현재 등록한 스크립트를 만들어줘.
+```
+
+```sql
+CREATE TABLE `board` (
+    `idx`    INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `bid`    INT UNSIGNED NOT NULL COMMENT '게시판 번호: 1=자유게시판, 2=학습게시판',
+    `title`  VARCHAR(255) NOT NULL,
+    `html`   MEDIUMTEXT NOT NULL,
+    `id`     VARCHAR(50) COLLATE utf8mb4_bin NOT NULL COMMENT '작성자 아이디',
+    `name`   VARCHAR(50) NOT NULL COMMENT '작성 당시 표시 이름',
+    `notice` TINYINT UNSIGNED NOT NULL DEFAULT 0 COMMENT '0=일반글, 1=공지',
+    `hit`    INT UNSIGNED NOT NULL DEFAULT 0 COMMENT '조회수',
+    `rec`    INT UNSIGNED NOT NULL DEFAULT 0 COMMENT '추천수',
+    `time`   DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '작성 일시',
+    `file`   VARCHAR(255) DEFAULT NULL COMMENT '서버에 저장한 첨부파일명',
+    `fname`  VARCHAR(255) DEFAULT NULL COMMENT '업로드 당시 원본 파일명',
+
+    PRIMARY KEY (`idx`),
+    KEY `ix_board_list` (`bid`, `notice`, `idx`),
+    CONSTRAINT `chk_board_notice` CHECK (`notice` IN (0, 1))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+
+INSERT INTO `board` (`bid`, `title`, `html`, `id`, `name`)
+VALUES
+    (1, '테스트1', '내용1', 'test', '테스트'),
+    (1, '테스트2', '내용2', 'test', '테스트'),
+    (1, '테스트3', '내용3', 'test', '테스트'),
+    (2, '테스트1', '내용1', 'test', '테스트'),
+    (2, '테스트2', '내용2', 'test', '테스트'),
+    (2, '테스트3', '내용3', 'test', '테스트');
+```
