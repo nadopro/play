@@ -313,7 +313,18 @@ try {
 $boardListLink = $boardUrl(['page' => $boardPage]);
 $boardShowLink = $boardUrl(['mode' => 'show', 'idx' => $boardIdx, 'page' => $boardPage]);
 ?>
-<section class="container py-3" aria-labelledby="boardHeading">
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+<style>
+    .board-page a:not(.btn) {
+        color: inherit;
+        text-decoration: none;
+    }
+    .board-page .board-download-icon {
+        font-size: 20px;
+        vertical-align: middle;
+    }
+</style>
+<section class="board-page container py-3" aria-labelledby="boardHeading">
     <h1 id="boardHeading" class="h3 mb-3"><?= $boardEscape($boardTitles[$boardBid]) ?></h1>
     <?php if ($boardError !== ''): ?>
         <p class="alert alert-danger" role="alert"><?= $boardEscape($boardError) ?></p>
@@ -343,7 +354,14 @@ $boardShowLink = $boardUrl(['mode' => 'show', 'idx' => $boardIdx, 'page' => $boa
                                 </a>
                             </td>
                             <td class="text-nowrap"><?= $boardEscape($post['name']) ?></td>
-                            <td class="d-none d-md-table-cell"><?= $post['file'] ? '있음' : '—' ?></td>
+                            <td class="d-none d-md-table-cell">
+                                <?php if ($boardFilePath($post['file']) !== null): ?>
+                                    <a href="<?= $boardEscape($boardMediaUrl('download', (int) $post['idx'])) ?>"
+                                       aria-label="첨부파일 다운로드" title="첨부파일 다운로드">
+                                        <span class="material-icons board-download-icon" aria-hidden="true">download</span>
+                                    </a>
+                                <?php endif; ?>
+                            </td>
                             <td class="d-none d-md-table-cell text-nowrap"><?= $boardEscape(substr($post['time'], 0, 10)) ?></td>
                             <td class="d-none d-md-table-cell text-end"><?= number_format((int) $post['hit']) ?></td>
                         </tr>
@@ -465,18 +483,20 @@ $boardShowLink = $boardUrl(['mode' => 'show', 'idx' => $boardIdx, 'page' => $boa
             </article>
 
             <nav class="my-3" aria-label="이전 및 다음 게시글">
-                <dl class="row gy-1 mb-0">
+                <dl class="d-grid gap-1 mb-0">
                     <?php foreach (['이전글' => $older ?? null, '다음글' => $newer ?? null] as $label => $neighbor): ?>
-                        <dt class="col-auto"><?= $label ?></dt>
-                        <dd class="col-9 mb-0">
-                            <?php if ($neighbor): ?>
-                                <a href="<?= $boardEscape($boardUrl(['mode' => 'show', 'idx' => $neighbor['idx'], 'page' => $boardPage])) ?>">
-                                    <?= $boardEscape($neighbor['title']) ?>
-                                </a>
-                            <?php else: ?>
-                                <span class="text-body-secondary">없음</span>
-                            <?php endif; ?>
-                        </dd>
+                        <div class="d-flex align-items-baseline gap-2">
+                            <dt class="flex-shrink-0 fw-normal"><?= $label ?> :</dt>
+                            <dd class="mb-0 text-break">
+                                <?php if ($neighbor): ?>
+                                    <a href="<?= $boardEscape($boardUrl(['mode' => 'show', 'idx' => $neighbor['idx'], 'page' => $boardPage])) ?>">
+                                        <?= $boardEscape($neighbor['title']) ?>
+                                    </a>
+                                <?php else: ?>
+                                    <span class="text-body-secondary">없음</span>
+                                <?php endif; ?>
+                            </dd>
+                        </div>
                     <?php endforeach; ?>
                 </dl>
             </nav>
