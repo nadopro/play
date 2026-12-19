@@ -1,19 +1,31 @@
-<article class="poem" aria-labelledby="poemTitle">
-    <header>
-        <h1 id="poemTitle">서시</h1>
-        <p class="poem-author">윤동주</p>
-    </header>
-    <div class="poem-lines">
-        <p>
-            죽는 날까지 하늘을 우러러<br>
-            한 점 부끄럼이 없기를,<br>
-            잎새에 이는 바람에도<br>
-            나는 괴로워했다.<br>
-            별을 노래하는 마음으로<br>
-            모든 죽어 가는 것을 사랑해야지<br>
-            그리고 나한테 주어진 길을<br>
-            걸어가야겠다.
-        </p>
-        <p>오늘 밤에도 별이 바람에 스치운다.</p>
+<!-- Carousel -->
+<div id="demo" class="carousel slide" data-bs-ride="carousel">
+
+  <!-- Indicators/dots -->
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#demo" data-bs-slide-to="0" class="active"></button>
+    <button type="button" data-bs-target="#demo" data-bs-slide-to="1"></button>
+    <button type="button" data-bs-target="#demo" data-bs-slide-to="2"></button>
+  </div>
+
+  <!-- The slideshow/carousel -->
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="la.jpg" alt="Los Angeles" class="d-block w-100 rounded">
     </div>
-</article>
+    <div class="carousel-item">
+      <img src="chicago.jpg" alt="Chicago" class="d-block w-100 rounded">
+    </div>
+    <div class="carousel-item">
+      <img src="ny.jpg" alt="New York" class="d-block w-100 rounded">
+    </div>
+  </div>
+
+  <!-- Left and right controls/icons -->
+  <button class="carousel-control-prev" type="button" data-bs-target="#demo" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#demo" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+</div>
